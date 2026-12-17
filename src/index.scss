@@ -1,0 +1,17 @@
+body {
+  margin: 0;
+  background: #181624;
+  color: #fff3da;
+}
+
+main {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+
+  h1 {
+    margin: 0;
+    font: 400 clamp(2.5rem, 9vw, 6rem) Georgia, serif;
+    letter-spacing: 0.04em;
+  }
+}
