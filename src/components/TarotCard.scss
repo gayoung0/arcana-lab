@@ -1,0 +1,54 @@
+.tarot-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  aspect-ratio: 3 / 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 6%;
+  border: 1px solid #ceb589;
+  border-radius: 0.6em;
+  outline: 1px solid #b49565;
+  outline-offset: -0.45em;
+  background: #faf3e4;
+  color: #302842;
+  text-align: center;
+  word-break: keep-all;
+  font: clamp(0.75rem, 2.5vw, 1.125rem) Georgia, serif;
+
+  &__number {
+    color: #846438;
+    font-size: 2.4em;
+    margin-bottom: 0.25em;
+  }
+
+  strong {
+    font: 600 1.2em system-ui, sans-serif;
+  }
+
+  &__orientation {
+    margin-top: 0.5em;
+    font: 600 0.9em system-ui, sans-serif;
+    color: #755329;
+  }
+
+  &--back {
+    background: #373050;
+    color: #e4cb9e;
+
+    &::before {
+      content: '✦';
+      display: grid;
+      place-items: center;
+      width: 50%;
+      aspect-ratio: 1;
+      border: 1px solid;
+      border-radius: 50%;
+      font-size: 1.8em;
+    }
+  }
+}

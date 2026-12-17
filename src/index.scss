@@ -8,10 +8,42 @@ main {
   display: grid;
   min-height: 100dvh;
   place-items: center;
+  align-content: center;
+  gap: clamp(1.5rem, 5vw, 3rem);
 
   h1 {
     margin: 0;
-    font: 400 clamp(2.5rem, 9vw, 6rem) Georgia, serif;
+    font: 400 clamp(2rem, 6vw, 3.5rem) Georgia, serif;
     letter-spacing: 0.04em;
   }
+}
+
+main p {
+  margin: 0;
+  font: 0.95rem system-ui, sans-serif;
+  color: #e4cb9e;
+}
+
+button {
+  cursor: pointer;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 4px #fff3da;
+  }
+}
+
+.redraw {
+  padding: 0.8rem 2rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ceb589;
+  background: #fff3da;
+  color: #302842;
+  font: 600 1rem system-ui, sans-serif;
+}
+
+.spread {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.5rem, 3vw, 1.5rem);
+  width: min(94vw, 40rem);
 }

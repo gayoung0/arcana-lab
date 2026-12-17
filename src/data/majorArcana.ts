@@ -1,0 +1,26 @@
+import type { CardData } from '../types/tarot'
+
+export const majorArcana: readonly CardData[] = [
+  { id: 0, nameKo: '바보', nameEn: 'The Fool' },
+  { id: 1, nameKo: '마법사', nameEn: 'The Magician' },
+  { id: 2, nameKo: '여사제', nameEn: 'The High Priestess' },
+  { id: 3, nameKo: '여황제', nameEn: 'The Empress' },
+  { id: 4, nameKo: '황제', nameEn: 'The Emperor' },
+  { id: 5, nameKo: '교황', nameEn: 'The Hierophant' },
+  { id: 6, nameKo: '연인', nameEn: 'The Lovers' },
+  { id: 7, nameKo: '전차', nameEn: 'The Chariot' },
+  { id: 8, nameKo: '힘', nameEn: 'Strength' },
+  { id: 9, nameKo: '은둔자', nameEn: 'The Hermit' },
+  { id: 10, nameKo: '운명의 수레바퀴', nameEn: 'Wheel of Fortune' },
+  { id: 11, nameKo: '정의', nameEn: 'Justice' },
+  { id: 12, nameKo: '매달린 남자', nameEn: 'The Hanged Man' },
+  { id: 13, nameKo: '죽음', nameEn: 'Death' },
+  { id: 14, nameKo: '절제', nameEn: 'Temperance' },
+  { id: 15, nameKo: '악마', nameEn: 'The Devil' },
+  { id: 16, nameKo: '탑', nameEn: 'The Tower' },
+  { id: 17, nameKo: '별', nameEn: 'The Star' },
+  { id: 18, nameKo: '달', nameEn: 'The Moon' },
+  { id: 19, nameKo: '태양', nameEn: 'The Sun' },
+  { id: 20, nameKo: '심판', nameEn: 'Judgement' },
+  { id: 21, nameKo: '세계', nameEn: 'The World' },
+]
