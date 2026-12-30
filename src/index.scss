@@ -1,24 +1,24 @@
+// 뽑기 화면의 역위치 그림만 회전한다. 앞뒷면 전환은 부모의 rotateY가 담당한다.
+img[data-orientation='reversed'] {
+  transform: rotate(180deg);
+}
+
 body {
   margin: 0;
   background: #181624;
   color: #fff3da;
 }
 
-main {
+.reading {
   display: grid;
-  min-height: 100dvh;
+  min-height: calc(100dvh - 5rem);
   place-items: center;
   align-content: center;
   gap: clamp(0.75rem, 1.5vh, 1.5rem);
 
-  h1 {
-    margin: 0;
-    font: 400 clamp(2rem, 6vw, 3.5rem) Georgia, serif;
-    letter-spacing: 0.04em;
-  }
 }
 
-main > p {
+.reading > p {
   margin: 0;
   font: 0.95rem system-ui, sans-serif;
   color: #e4cb9e;

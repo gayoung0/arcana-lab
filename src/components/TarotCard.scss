@@ -59,10 +59,6 @@
     object-fit: contain;
     min-height: 0;
 
-    &--reversed {
-      // 뒤집기와 다른 요소에 회전을 적용해 이름과 방향 안내는 똑바로 유지한다.
-      transform: rotate(180deg);
-    }
   }
 
   &__number {

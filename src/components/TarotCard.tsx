@@ -27,7 +27,8 @@ export default function TarotCard({ drawn, position, onReveal }: TarotCardProps)
         {isRevealed && (
           <div className="tarot-card tarot-card--front">
             <img
-              className={orientation === 'reversed' ? 'tarot-card__image tarot-card__image--reversed' : 'tarot-card__image'}
+              className="tarot-card__image"
+              data-orientation={orientation}
               src={card.imagePath}
               alt={`${card.nameKo} 카드 그림`}
             />
