@@ -18,7 +18,7 @@ main {
   }
 }
 
-main p {
+main > p {
   margin: 0;
   font: 0.95rem system-ui, sans-serif;
   color: #e4cb9e;
@@ -74,4 +74,47 @@ button {
   > :only-child {
     grid-column: 2;
   }
+}
+
+.spread-slot {
+  text-align: center;
+  // 미공개 카드에도 버튼 자리를 확보해 첫 공개 때 카드 위치가 바뀌지 않게 한다.
+  padding-bottom: 3.5rem;
+  position: relative;
+}
+
+.meaning-toggle {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 0.55rem clamp(0.35rem, 1vw, 1rem);
+  border: 1px solid #ceb589;
+  border-radius: 0.5rem;
+  background: #373050;
+  color: #fff3da;
+  font-size: clamp(0.8rem, 2vw, 0.95rem);
+}
+
+.sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+.card-description {
+  box-sizing: border-box;
+  width: min(94vw, 40rem);
+  padding: 1.25rem;
+  border: 1px solid #75648d;
+  border-radius: 0.6rem;
+  background: #252137;
+  font: 1rem/1.65 system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+
+  h2, p, ul { margin: 0; }
+  h2 { font-size: 1.2rem; }
+  h3 { margin: 1rem 0 0.2rem; font-size: 1rem; color: #e4cb9e; }
+  ul { padding-left: 1.25rem; }
 }

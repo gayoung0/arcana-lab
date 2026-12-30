@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import TarotCard from './components/TarotCard'
+import CardDescription from './components/CardDescription'
 import { majorArcana } from './data/majorArcana'
 import { drawCards } from './utils/drawCards'
 
@@ -35,6 +36,18 @@ export default function App() {
 function Spread({ size }: { size: SpreadSize }) {
   // 초기화 함수를 전달하면 카드를 공개해 다시 렌더링할 때 추첨을 반복하지 않는다.
   const [spread, setSpread] = useState(() => drawCards(majorArcana, size))
+  // 펼친 설명의 ID만 따로 저장해 의미 보기 조작이 추첨 결과를 바꾸지 않게 한다.
+  const [openIds, setOpenIds] = useState<number[]>([])
+
+  function toggleMeaning(id: number) {
+    setOpenIds(ids => ids.includes(id) ? ids.filter(value => value !== id) : [...ids, id])
+  }
+
+  function redraw() {
+    // 같은 카드가 다시 나와도 이전 설명이 자동으로 열리지 않도록 함께 초기화한다.
+    setOpenIds([])
+    setSpread(drawCards(majorArcana, size))
+  }
 
   function revealCard(id: number) {
     // 연속으로 클릭해도 앞선 공개 결과가 유지되도록 React가 전달하는 최신 상태를 사용한다.
@@ -52,16 +65,30 @@ function Spread({ size }: { size: SpreadSize }) {
       <section className="spread" aria-label={`${labels[size]} 스프레드`}>
         {/* React는 ID로 카드를 구별하고, 화면 읽기 프로그램에는 1부터 시작하는 위치를 안내한다. */}
         {spread.map((item, index) => (
-          <TarotCard
-            key={item.card.id}
-            drawn={item}
-            position={index + 1}
-            onReveal={() => revealCard(item.card.id)}
-          />
+          <div className="spread-slot" key={item.card.id}>
+            <TarotCard drawn={item} position={index + 1} onReveal={() => revealCard(item.card.id)} />
+            {item.isRevealed && (
+              <button
+                type="button"
+                className="meaning-toggle"
+                aria-expanded={openIds.includes(item.card.id)}
+                aria-controls={`meaning-${item.card.id}`}
+                onClick={() => toggleMeaning(item.card.id)}
+              >
+                <span className="sr-only">{item.card.nameKo} </span>
+                {openIds.includes(item.card.id) ? '의미 숨기기' : '의미 보기'}
+              </button>
+            )}
+          </div>
         ))}
       </section>
-      {/* 클릭할 때마다 전체 덱에서 새로 뽑아 이전 회차의 공개 상태까지 한 번에 교체한다. */}
-      <button type="button" className="redraw" onClick={() => setSpread(drawCards(majorArcana, size))}>
+      {/* 설명은 펼친 순서와 무관하게 카드의 왼쪽부터 표시한다. */}
+      {spread.map(({ card, orientation, isRevealed }) => isRevealed && (
+        <div key={card.id} id={`meaning-${card.id}`} hidden={!openIds.includes(card.id)}>
+          {openIds.includes(card.id) && <CardDescription card={card} orientation={orientation} />}
+        </div>
+      ))}
+      <button type="button" className="redraw" onClick={redraw}>
         다시 뽑기
       </button>
     </>
