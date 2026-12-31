@@ -1,7 +1,7 @@
 import type { CardData, DrawnCard } from '../types/tarot'
 
 // 요청한 수량만큼 뽑은 순서대로 반환한다. 각 카드의 방향은 공개하기 전에 결정해 둔다.
-export function drawCards(deck: readonly CardData[], count: number): DrawnCard[] {
+export function drawCards(deck: readonly CardData[], count: number, includeReversed = true): DrawnCard[] {
   // 소수나 NaN은 반복 횟수를 잘못 결정하고, 덱보다 많이 뽑으면 후보가 소진된다.
   if (!Number.isInteger(count) || count < 1 || count > deck.length) {
     throw new RangeError('추첨 수량은 덱의 카드 수 이하인 양의 정수여야 합니다.')
@@ -19,7 +19,7 @@ export function drawCards(deck: readonly CardData[], count: number): DrawnCard[]
     drawn.push({
       card,
       // 카드 선택과 별개로 매번 새 난수를 뽑아 두 방향에 각각 50% 확률을 준다.
-      orientation: Math.random() < 0.5 ? 'upright' : 'reversed',
+      orientation: !includeReversed || Math.random() < 0.5 ? 'upright' : 'reversed',
       isRevealed: false,
     })
   }

@@ -61,47 +61,6 @@ button {
   font: 600 1rem system-ui, sans-serif;
 }
 
-.spread {
-  // 회전 중 가까워지는 카드 모서리가 안내 문구나 버튼에 닿지 않도록 여백을 둔다.
-  margin-block: 1rem;
-  display: grid;
-  // 긴 카드 이름이 한 열을 넓히지 않도록 최소 너비를 0으로 두고 세 열에 공간을 똑같이 나눈다.
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.5rem, 3vw, 1.5rem);
-  width: min(94vw, 40rem);
-
-  // 한 장일 때도 세 열을 유지하고 가운데 열만 채워 카드 크기를 동일하게 맞춘다.
-  > :only-child {
-    grid-column: 2;
-  }
-}
-
-.spread-slot {
-  text-align: center;
-  // 미공개 카드에도 버튼 자리를 확보해 첫 공개 때 카드 위치가 바뀌지 않게 한다.
-  padding-bottom: 3.5rem;
-  position: relative;
-}
-
-.meaning-toggle {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  padding: 0.55rem clamp(0.35rem, 1vw, 1rem);
-  border: 1px solid #ceb589;
-  border-radius: 0.5rem;
-  background: #373050;
-  color: #fff3da;
-  font-size: clamp(0.8rem, 2vw, 0.95rem);
-}
-
-.sr-only {
-  position: absolute;
-  clip-path: inset(50%);
-}
-
 .card-description {
   box-sizing: border-box;
   width: min(94vw, 40rem);

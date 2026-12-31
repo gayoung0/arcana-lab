@@ -1,5 +1,6 @@
 import { Activity, useLayoutEffect, useState } from 'react'
 import { BrowserRouter, Link, Navigate, NavLink, Route, Routes, useLocation, useMatch } from 'react-router'
+import { initialMethod, type Method } from './data/methods'
 import ReadingPage from './pages/ReadingPage'
 import CardListPage from './pages/CardListPage'
 import CardDetailPage from './pages/CardDetailPage'
@@ -21,8 +22,13 @@ function Pages() {
     window.scrollTo(0, 0)
   }, [pathname])
 
-  // 사전으로 바로 접속한 경우에는 첫 뽑기 방문까지 추첨하지 않는다.
-  // 방문 후에는 Activity가 숨겨진 뽑기 화면의 React 상태를 새로고침 전까지 보존한다.
+  // 사전의 명시적인 사용 요청만 회차 번호를 올린다. 뒤로 가기나 일반 메뉴 이동은 추첨하지 않는다.
+  const [request, setRequest] = useState({ method: initialMethod, round: 0 })
+  function startReading(method: Method) {
+    setRequest(previous => ({ method, round: previous.round + 1 }))
+  }
+
+  // 첫 뽑기 방문 전에는 추첨하지 않고, 이후에는 Activity로 회차를 보존한다.
   const [visited, setVisited] = useState(false)
   if (reading && !visited) setVisited(true)
 
@@ -44,7 +50,7 @@ function Pages() {
       </header>
       {visited && (
         <Activity mode={reading ? 'visible' : 'hidden'}>
-          <ReadingPage />
+          <ReadingPage request={request} />
         </Activity>
       )}
       {/* replace로 중간 주소를 방문 기록에서 빼서 뒤로 가기 시 재이동을 막는다. */}
@@ -55,7 +61,7 @@ function Pages() {
           <Route path="/guide/cards" element={<CardListPage />} />
           <Route path="/guide/cards/:id" element={<CardDetailPage />} />
           <Route path="/guide/spreads" element={<SpreadListPage />} />
-          <Route path="/guide/spreads/:id" element={<SpreadDetailPage />} />
+          <Route path="/guide/spreads/:id" element={<SpreadDetailPage onStart={startReading} />} />
           <Route path="/guide/tips" element={<TipsPage />} />
           <Route path="/guide/tips/:id" element={<TipDetailPage />} />
           <Route path="*" element={<Navigate to="/guide/cards" replace />} />

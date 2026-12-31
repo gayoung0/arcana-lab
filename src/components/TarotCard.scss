@@ -1,7 +1,7 @@
 .card-scene {
-  // 이미지 비율에 맞춘 공간과 이름·방향 영역을 미리 확보해 공개해도 행 높이가 유지된다.
+  // 앞뒤 면이 같은 공간을 차지하도록 그림 비율로 높이를 정한다.
   position: relative;
-  padding-top: calc(154% + 9.5rem);
+  padding-top: 175%;
   // 카드마다 별도의 시점을 두어 좌우 카드도 자신의 중심을 기준으로 회전한다.
   perspective: 1000px;
 }
@@ -30,8 +30,6 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  // 좁은 화면에서도 긴 이름이 카드 밖으로 넘치지 않도록 필요할 때 단어 안에서 줄을 바꾼다.
-  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -52,28 +50,11 @@
     transform: rotateY(180deg);
   }
 
-  // 긴 이름이 줄바꿈되면 그림 영역만 줄이고 원본 비율은 유지한다.
   &__image {
     width: 100%;
     aspect-ratio: 4 / 7;
     object-fit: contain;
     min-height: 0;
-
-  }
-
-  &__number {
-    color: #846438;
-    font-size: 1.15em;
-  }
-
-  strong {
-    font: 600 1.2em system-ui, sans-serif;
-  }
-
-  &__orientation {
-    margin-top: 0.5em;
-    font: 600 0.9em system-ui, sans-serif;
-    color: #755329;
   }
 
   // SCSS의 &는 부모 선택자를 가리킨다. 여기서는 .tarot-card--back이 된다.

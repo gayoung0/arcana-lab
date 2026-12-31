@@ -1,4 +1,5 @@
-import SpreadDiagram, { type Layout } from './SpreadDiagram'
+import SpreadDiagram from './SpreadDiagram'
+import type { Layout } from '../data/layouts'
 
 type Line = (string | { label: string; href: string } | { bold: string })[]
 

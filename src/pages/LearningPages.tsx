@@ -1,4 +1,7 @@
-import { Link, useParams } from 'react-router'
+import { useState } from 'react'
+import MonthButtons from '../components/MonthButtons'
+import { groups, methodLabel, startingAt, type Method } from '../data/methods'
+import { Link, useNavigate, useParams } from 'react-router'
 import GuideContent from '../components/GuideContent'
 import SpreadDiagram from '../components/SpreadDiagram'
 import { spreads, tips } from '../data/learning'
@@ -28,8 +31,16 @@ export function SpreadListPage() {
   )
 }
 
-export function SpreadDetailPage() {
+export function SpreadDetailPage({ onStart }: { onStart: (item: Method) => void }) {
+  const navigate = useNavigate()
+  const [month, setMonth] = useState(1)
+  // URL은 사전 항목만 찾는다. 추첨에는 실제 지원 목록의 방식만 전달한다.
   const { id } = useParams()
+  const methods = groups.flat().filter(item => item.spreadId === id)
+  function start(item: Method) {
+    onStart(startingAt(item, month))
+    navigate('/reading')
+  }
   const spread = spreads.find(item => item.id === id)
   return (
     <main className="guide learning">
@@ -40,6 +51,21 @@ export function SpreadDetailPage() {
           <p>카드 수: {spread.count} · 난이도: {spread.difficulty}</p>
           <p>특징: {spread.feature}</p>
           <p>활용 목적: {spread.purpose}</p>
+          {id === '8' && <MonthButtons month={month} onChange={setMonth} />}
+          <div className="spread-options guide-actions">
+            <button onClick={() => start(methods[0])}>이 스프레드 사용하기</button>
+            <span>{methodLabel(methods[0])}</span>
+          </div>
+          {methods.length > 1 && (
+            <details key={spread.id}>
+              <summary>다른 방식으로 뽑기</summary>
+              <div className="spread-options guide-actions">
+                {methods.slice(1).map(item => (
+                  <button key={methodLabel(item)} onClick={() => start(item)}>{methodLabel(item)}</button>
+                ))}
+              </div>
+            </details>
+          )}
           <p>도식의 숫자는 카드를 놓는 순서입니다. 카드의 정·역위치와 배치 방향은 별개입니다.</p>
           <GuideContent blocks={spread.blocks} />
         </>
