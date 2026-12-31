@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-270 -170 540 340" fill="none" stroke="#edce91">
+  <defs>
+    <linearGradient id="ink" x2=".4" y2="1">
+      <stop stop-color="#514367"/><stop offset="1" stop-color="#201a35"/>
+    </linearGradient>
+    <path id="star" fill="#ffe6ae" d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12Z"/>
+    <g id="frame">
+      <rect x="-62" y="-104" width="124" height="208" rx="8" fill="url(#ink)" stroke-width="2"/>
+      <path d="M-42-97H42Q42-84 55-84V84Q42 84 42 97H-42Q-42 84-55 84V-84Q-42-84-42-97Z"/>
+      <path d="M0-88 49 0 0 88-49 0Z" opacity=".6"/>
+      <circle r="39"/><circle r="43" stroke-dasharray="1 4"/>
+      <use href="#star" y="-65"/><use href="#star" y="65"/>
+      <path d="M-48-74v34l16-23zM48-74v34L32-63zM-48 74V40l16 23zM48 74V40L32 63z" opacity=".55"/>
+    </g>
+    <g id="sky">
+      <use href="#star" x="209" y="-24"/><use href="#star" x="155" y="-103"/>
+      <use href="#star" transform="translate(90 -129) scale(.55)"/>
+      <use href="#star" transform="translate(229 55) scale(.65)"/>
+      <path d="M191 12h71M175-66h4M114-118h2M236-45h2M197 90h3M179 121h2M62-149h2" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <path id="ray" d="M0-34V-18M6-23l-1 5M13-23l-4 7M21-21l-8 8M23-13l-7 4M23-6l-5 1"/>
+  </defs>
+  <g opacity=".55">
+    <circle cy="9" r="149"/><circle cy="9" r="141" stroke-dasharray="1 6" stroke-width="2"/>
+    <ellipse cy="12" rx="245" ry="80" transform="rotate(-13)"/>
+    <ellipse cy="12" rx="245" ry="80" transform="rotate(13)"/>
+  </g>
+  <use href="#sky"/><use href="#sky" transform="scale(-1 1)"/>
+  <use href="#star" transform="translate(0 -140) scale(1.7)"/>
+  <g transform="translate(-94 21) rotate(-21)">
+    <use href="#frame"/>
+    <path fill="#f7dba4" d="M10-27A29 29 0 1 0 26 14 26 26 0 0 1 10-27Z"/>
+    <use href="#star" x="14" y="-7"/>
+  </g>
+  <g transform="translate(94 21) rotate(21)">
+    <use href="#frame"/>
+    <circle r="14" fill="#f7dba4"/>
+    <use href="#ray"/><use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(270)"/>
+  </g>
+  <use href="#frame"/>
+  <path d="M-26-26 0-10 26-26 10 0 26 26 0 10-26 26-10 0Z"/>
+  <path fill="#ffe6ae" d="M0-39 7-7 34 0 7 7 0 39-7 7-34 0-7-7Z"/>
+  <path fill="#392d50" d="M0-13 5 0 0 13-5 0Z"/>
+</svg>

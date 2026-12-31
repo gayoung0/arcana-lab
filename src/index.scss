@@ -3,32 +3,24 @@ img[data-orientation='reversed'] {
   transform: rotate(180deg);
 }
 
+:root {
+  --ivory: #fff3da;
+  --gold: #e4cb9e;
+  --gold-border: 1px solid #ceb589;
+  --header-height: 3.5rem;
+}
+
 body {
   margin: 0;
   background: #181624;
-  color: #fff3da;
-}
-
-.reading {
-  display: grid;
-  min-height: calc(100dvh - 5rem);
-  place-items: center;
-  align-content: center;
-  gap: clamp(0.75rem, 1.5vh, 1.5rem);
-
-}
-
-.reading > p {
-  margin: 0;
-  font: 0.95rem system-ui, sans-serif;
-  color: #e4cb9e;
+  color: var(--ivory);
 }
 
 button {
   cursor: pointer;
 
   &:focus-visible {
-    box-shadow: 0 0 0 4px #fff3da;
+    box-shadow: 0 0 0 4px var(--ivory);
   }
 }
 
@@ -38,27 +30,18 @@ button {
 
   button {
     padding: 0.55rem 1.2rem;
-    border: 1px solid #ceb589;
+    border: var(--gold-border);
     border-radius: 0.5rem;
     background: transparent;
-    color: #fff3da;
+    color: var(--ivory);
     font: 600 0.95rem system-ui, sans-serif;
 
     // 화면 읽기 프로그램에 전달하는 선택 상태를 강조 스타일에도 그대로 사용한다.
     &[aria-pressed='true'] {
-      background: #fff3da;
+      background: var(--ivory);
       color: #302842;
     }
   }
-}
-
-.redraw {
-  padding: 0.8rem 2rem;
-  border-radius: 0.5rem;
-  border: 1px solid #ceb589;
-  background: #fff3da;
-  color: #302842;
-  font: 600 1rem system-ui, sans-serif;
 }
 
 .card-description {
@@ -74,6 +57,49 @@ button {
 
   h2, p, ul { margin: 0; }
   h2 { font-size: 1.2rem; }
-  h3 { margin: 1rem 0 0.2rem; font-size: 1rem; color: #e4cb9e; }
+  h3 { margin: 1rem 0 0.2rem; font-size: 1rem; color: var(--gold); }
   ul { padding-left: 1.25rem; }
+}
+
+a { color: var(--gold); text-underline-offset: 0.3em; }
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(.75rem, 3vw, 2rem);
+  border-bottom: 1px solid #48405c;
+  font: 500 clamp(.85rem, 2vw, .95rem) system-ui, sans-serif;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: none;
+    color: #d2cbdf;
+  }
+
+  a:hover, a[aria-current] { color: var(--gold); }
+  a[aria-current] { box-shadow: inset 0 -2px var(--gold); }
+
+  &.main-nav {
+    padding-inline: clamp(.8rem, 5vw, 5rem);
+    background: #161421;
+
+    a { min-height: calc(var(--header-height) - 1px); }
+  }
+
+  .brand {
+    margin-right: auto;
+    font: clamp(1.1rem, 3vw, 1.4rem) Georgia, serif;
+    color: var(--ivory);
+
+    &::before {
+      content: '✧';
+      margin-right: .35em;
+      color: var(--gold);
+      font-size: 1.25em;
+    }
+  }
 }

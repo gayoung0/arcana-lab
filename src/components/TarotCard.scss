@@ -1,66 +1,55 @@
 .card-scene {
-  // 앞뒤 면이 같은 공간을 차지하도록 그림 비율로 높이를 정한다.
+  display: block;
   position: relative;
-  padding-top: 175%;
-  // 카드마다 별도의 시점을 두어 좌우 카드도 자신의 중심을 기준으로 회전한다.
-  perspective: 1000px;
+  width: 100%;
+  aspect-ratio: 4 / 7;
+  border: none;
+  padding: 0;
+  background: transparent;
+  border-radius: 5%;
+  box-shadow: 0 5px 14px #09061666;
+  &:focus-visible { outline: 3px solid var(--ivory); outline-offset: 2px; }
+  @media (hover: hover) {
+    &:hover { box-shadow: 0 0 0 2px var(--gold), 0 0 20px #edc58845; }
+  }
 }
 
 .card-flip {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-
   &--revealed {
     transform: rotateY(180deg);
-
-    // 공개 상태에만 전환을 지정하면 같은 ID가 다시 뽑혀도 진행 중인 회전이 즉시 취소된다.
     @media (prefers-reduced-motion: no-preference) {
-      transition: transform 0.5s ease-in-out;
+      transition: transform .5s ease-in-out;
     }
   }
 }
 
 .tarot-card {
-  // 양면을 같은 영역에 포개고 관찰자에게 등을 보이는 면은 그리지 않는다.
   position: absolute;
   inset: 0;
   height: 100%;
-  backface-visibility: hidden;
-  box-sizing: border-box;
   width: 100%;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4em;
-  padding: 6%;
-  border: 1px solid #ceb589;
-  border-radius: 0.6em;
-  outline: 1px solid #b49565;
-  outline-offset: -0.45em;
-  background: #faf3e4;
-  color: #302842;
-  text-align: center;
-  word-break: keep-all;
-  font: clamp(0.75rem, 2.5vw, 1.125rem) Georgia, serif;
+  box-sizing: border-box;
+  backface-visibility: hidden;
 
   &--front {
-    transform: rotateY(180deg);
-  }
-
-  &__image {
-    width: 100%;
-    aspect-ratio: 4 / 7;
     object-fit: contain;
-    min-height: 0;
+    transform: rotateY(180deg);
+    // 그림의 방향 회전과 앞면 전환을 한쪽이 덮어쓰지 않도록 합친다.
+    &[data-orientation='reversed'] { transform: rotateY(180deg) rotate(180deg); }
   }
 
-  // SCSS의 &는 부모 선택자를 가리킨다. 여기서는 .tarot-card--back이 된다.
   &--back {
-    background: #373050;
-    color: #e4cb9e;
+    display: grid;
+    place-items: center;
+    border: var(--gold-border);
+    border-radius: 5% / 3%;
+    outline: 1px solid #b49565;
+    outline-offset: -5cqw;
+    background: radial-gradient(ellipse, #4a3e65, #302943 80%);
+    color: var(--gold);
 
     &::before {
       content: '✦';
@@ -70,7 +59,7 @@
       aspect-ratio: 1;
       border: 1px solid;
       border-radius: 50%;
-      font-size: 1.8em;
+      font: 18cqw Georgia, serif;
     }
   }
 }

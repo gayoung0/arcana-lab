@@ -1,0 +1,48 @@
+.home {
+  box-sizing: border-box;
+  min-height: calc(100dvh - var(--header-height));
+  padding: 2rem 1rem 7vh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  background: radial-gradient(ellipse at 50% 40%, #392e51, #1e1a30 48%, #141220 90%);
+
+  img { width: min(100%, 34rem, 75vh); }
+
+  h1 {
+    margin: .08em 0 .65em;
+    font: clamp(2.8rem, 9vw, 5.25rem)/1.1 Georgia, serif;
+    letter-spacing: .035em;
+  }
+}
+
+.home-actions {
+  width: min(100%, 24rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(.6rem, 3vw, 1.25rem);
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55em;
+    padding: .9rem 0;
+    border: var(--gold-border);
+    border-radius: .5rem;
+    color: var(--ivory);
+    background: #302841;
+    font: 600 clamp(.95rem, 3vw, 1.05rem) system-ui, sans-serif;
+    text-decoration: none;
+
+    &:hover, &:focus-visible { background: var(--gold); color: #261e36; }
+  }
+
+  svg {
+    width: 1.3em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+}

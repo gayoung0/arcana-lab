@@ -1,6 +1,7 @@
 import { Activity, useLayoutEffect, useState } from 'react'
 import { BrowserRouter, Link, Navigate, NavLink, Route, Routes, useLocation, useMatch } from 'react-router'
 import { initialMethod, type Method } from './data/methods'
+import HomePage from './pages/HomePage'
 import ReadingPage from './pages/ReadingPage'
 import CardListPage from './pages/CardListPage'
 import CardDetailPage from './pages/CardDetailPage'
@@ -35,7 +36,7 @@ function Pages() {
   return (
     <>
       <header className="site-header">
-        <nav aria-label="주 메뉴">
+        <nav className="main-nav" aria-label="주 메뉴">
           <Link className="brand" to="/" lang="en">Arcana Lab</Link>
           <NavLink to="/reading">타로 뽑기</NavLink>
           <NavLink to="/guide">타로 사전</NavLink>
@@ -56,7 +57,7 @@ function Pages() {
       {/* replace로 중간 주소를 방문 기록에서 빼서 뒤로 가기 시 재이동을 막는다. */}
       {!reading && (
         <Routes>
-          <Route path="/" element={<Navigate to="/reading" replace />} />
+          <Route path="/" element={<HomePage />} />
           <Route path="/guide" element={<Navigate to="/guide/cards" replace />} />
           <Route path="/guide/cards" element={<CardListPage />} />
           <Route path="/guide/cards/:id" element={<CardDetailPage />} />
