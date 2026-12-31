@@ -5,7 +5,7 @@ import type { DrawnCard } from '../types/tarot'
 import TarotCard from './TarotCard'
 import CardDialog from './CardDialog'
 
-type Props = { method: Method; cards: DrawnCard[]; reveal: (id: number) => void }
+type Props = { method: Method; cards: DrawnCard[]; showPositions?: boolean; reveal?: (id: number) => void }
 // 짧은 표시명만 별도로 두고 모달과 접근성 이름에는 원본 역할을 전부 사용한다.
 function caption(method: Method, i: number) {
   const role = method.roles[i]
@@ -34,7 +34,7 @@ function caption(method: Method, i: number) {
   }
 }
 
-export default function CardBoard({ method, cards, reveal }: Props) {
+export default function CardBoard({ method, cards, reveal, showPositions = true }: Props) {
   const [selected, setSelected] = useState<number>()
   const points = useBoardPoints(method.layout, cards.length)
   const xs = points.map(([x]) => x)
@@ -44,7 +44,7 @@ export default function CardBoard({ method, cards, reveal }: Props) {
   const crossed = method.layout === 'overlap' || method.layout === 'celtic'
   const cols = Math.max(...xs) - left + (method.layout === 'overlap' ? 1.75 : 1)
   const rows = Math.max(...ys) - top + 1
-  const position = (i: number) => method.roles[i].replace(/^해당 없음 · /, '') || (i + 1) + '번째 카드'
+  const position = (i: number) => (showPositions && method.roles[i].replace(/^해당 없음 · /, '')) || (i + 1) + '번째 카드'
 
   return (
     <div className="board-space">
@@ -57,7 +57,7 @@ export default function CardBoard({ method, cards, reveal }: Props) {
         {cards.map((item, i) => {
           const [x, y] = points[i]
           const sideways = crossed && i === 1
-          const label = caption(method, i)
+          const label = showPositions ? caption(method, i) : String(i + 1)
           const offset = method.layout === 'overlap' ? (cols - 1) / 2 : x - left
           return (
             <div key={item.card.id} className={'board-slot' + (sideways ? ' sideways' : '')}
@@ -66,7 +66,7 @@ export default function CardBoard({ method, cards, reveal }: Props) {
                 top: (y - top + .5) / rows * 100 + '%',
               }}>
               <TarotCard drawn={item} position={position(i)}
-                onClick={() => item.isRevealed ? setSelected(i) : reveal(item.card.id)} />
+                onClick={() => item.isRevealed ? setSelected(i) : reveal?.(item.card.id)} />
               <span aria-hidden="true" className={crossed && i === 0 ? 'caption upper' : 'caption'}>{label}</span>
               {item.isRevealed && (
                 <div aria-hidden="true" className="card-info" style={{
@@ -74,7 +74,7 @@ export default function CardBoard({ method, cards, reveal }: Props) {
                   left: cols < 2 ? '50%' : `clamp(calc(7rem - ${offset} * var(--card)), 50%, calc(${cols - offset} * var(--card) - 7rem))`,
                 }}>
                   <strong>{item.card.nameKo} · {item.orientation === 'upright' ? '정위치' : '역위치'}</strong>
-                  {method.roles[i] && <span>{position(i)}</span>}
+                  {showPositions && method.roles[i] && <span>{position(i)}</span>}
                 </div>
               )}
             </div>

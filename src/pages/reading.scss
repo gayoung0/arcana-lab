@@ -1,3 +1,10 @@
+.settings-error {
+  margin: 0;
+  padding: .5rem;
+  text-align: center;
+  color: #ffc7bf;
+}
+
 .reading {
   display: grid;
   grid-template-rows: minmax(32rem, 1fr) auto;
@@ -7,7 +14,7 @@
   background: radial-gradient(ellipse, #302842, #181624 85%);
 }
 
-.reading-tools, .reading dialog {
+.reading-tools, .records .paper, :is(.reading, .records, .settings) dialog {
   button {
     border: 1px solid #857399;
     border-radius: .5rem;
@@ -68,9 +75,10 @@
     pointer-events: none;
     z-index: 3;
   }
-  @media (max-width: 46rem) {
+  @media (max-width: 56rem) {
     display: grid;
     grid-template-columns: 1.25fr 1fr;
+    .method { grid-column: 1 / -1; }
     gap: .4rem;
     font-size: .875rem;
     button, .method { min-width: 0; padding: .4rem .5rem; }
@@ -78,7 +86,7 @@
   }
 }
 
-.reading dialog {
+:is(.reading, .records, .settings) dialog {
   box-sizing: border-box;
   width: min(94vw, 40rem);
   max-height: 90dvh;
@@ -227,7 +235,7 @@
   .card-scene:hover ~ .card-info { display: block; }
 }
 
-.reading .card-dialog {
+:is(.reading, .records, .settings) .card-dialog {
   width: min(94vw, 52rem);
   padding: .75rem 1.25rem 1.5rem;
   .close { display: block; margin: 0 0 .6rem auto; }

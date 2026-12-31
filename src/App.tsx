@@ -1,6 +1,9 @@
 import { Activity, useLayoutEffect, useState } from 'react'
 import { BrowserRouter, Link, Navigate, NavLink, Route, Routes, useLocation, useMatch } from 'react-router'
-import { initialMethod, type Method } from './data/methods'
+import type { Method } from './data/methods'
+import { SettingsContext, useSettingsState } from './utils/settings'
+import SettingsPage from './pages/SettingsPage'
+import { RecordListPage, RecordDetailPage } from './pages/RecordPages'
 import HomePage from './pages/HomePage'
 import ReadingPage from './pages/ReadingPage'
 import CardListPage from './pages/CardListPage'
@@ -10,10 +13,17 @@ import './pages/guide.scss'
 
 export default function App() {
   // 브라우저의 주소와 방문 기록을 연결해 링크와 뒤로 가기가 같은 경로 규칙을 따른다.
-  return <BrowserRouter><Pages /></BrowserRouter>
+  const preferences = useSettingsState()
+  return (
+    <SettingsContext value={preferences}>
+      <div data-motion={preferences.settings.animations ? 'on' : 'off'}>
+        <BrowserRouter><Pages defaultMethod={preferences.settings.method} /></BrowserRouter>
+      </div>
+    </SettingsContext>
+  )
 }
 
-function Pages() {
+function Pages({ defaultMethod }: { defaultMethod: Method }) {
   const reading = !!useMatch('/reading')
   const guide = useMatch('/guide/*')
   const { pathname } = useLocation()
@@ -24,7 +34,7 @@ function Pages() {
   }, [pathname])
 
   // 사전의 명시적인 사용 요청만 회차 번호를 올린다. 뒤로 가기나 일반 메뉴 이동은 추첨하지 않는다.
-  const [request, setRequest] = useState({ method: initialMethod, round: 0 })
+  const [request, setRequest] = useState<{ method?: Method; round: number }>({ round: 0 })
   function startReading(method: Method) {
     setRequest(previous => ({ method, round: previous.round + 1 }))
   }
@@ -40,6 +50,8 @@ function Pages() {
           <Link className="brand" to="/" lang="en">Arcana Lab</Link>
           <NavLink to="/reading">타로 뽑기</NavLink>
           <NavLink to="/guide">타로 사전</NavLink>
+          <NavLink to="/records">기록</NavLink>
+          <NavLink to="/settings">설정</NavLink>
         </nav>
         {guide && (
           <nav aria-label="타로 사전">
@@ -51,12 +63,15 @@ function Pages() {
       </header>
       {visited && (
         <Activity mode={reading ? 'visible' : 'hidden'}>
-          <ReadingPage request={request} />
+          <ReadingPage key={request.round} initial={request.method ?? defaultMethod} />
         </Activity>
       )}
       {/* replace로 중간 주소를 방문 기록에서 빼서 뒤로 가기 시 재이동을 막는다. */}
       {!reading && (
         <Routes>
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/records" element={<RecordListPage />} />
+          <Route path="/records/:id" element={<RecordDetailPage />} />
           <Route path="/" element={<HomePage />} />
           <Route path="/guide" element={<Navigate to="/guide/cards" replace />} />
           <Route path="/guide/cards" element={<CardListPage />} />

@@ -21,7 +21,7 @@
   &--revealed {
     transform: rotateY(180deg);
     @media (prefers-reduced-motion: no-preference) {
-      transition: transform .5s ease-in-out;
+      [data-motion=on] & { transition: transform .5s ease-in-out; }
     }
   }
 }

@@ -1,0 +1,64 @@
+.settings {
+  width: min(92%, 43rem);
+  margin: clamp(1.5rem, 5vh, 3rem) auto 4rem;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  h1 { margin: 0; font-size: 1.8rem; }
+  > p, small { color: #d2cbdf; font-size: .92rem; line-height: 1.6; }
+  > p { margin: .5rem 0; }
+  [role=alert] { color: #ffc7bf; }
+  section {
+    margin-top: 1.5rem;
+    background: #252137;
+    border: 1px solid #594b69;
+    border-radius: .8rem;
+    padding: 1.15rem clamp(1rem, 4vw, 1.6rem) .3rem;
+    h2 { margin: 0 0 .3rem; font-size: 1.15rem; color: var(--gold); }
+  }
+  .setting-row {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    & + .setting-row { border-top: 1px solid #49405c; }
+    small, .choice { display: block; margin-top: .25rem; }
+    .choice { color: var(--gold); font-size: .95rem; }
+  }
+  .track {
+    flex: none;
+    border-radius: 2rem;
+    background: #665e77;
+    padding: .25rem;
+    width: 2.25rem;
+    &::before {
+      content: '';
+      display: block;
+      width: 1.1rem;
+      height: 1.1rem;
+      border-radius: 50%;
+      background: var(--ivory);
+    }
+  }
+  [aria-checked=true] .track {
+    background: var(--gold);
+    &::before { margin-left: auto; background: #302842; }
+  }
+  .change {
+    flex: none;
+    padding: .65rem .85rem;
+    font: inherit;
+    color: var(--ivory);
+    border: 1px solid #857399;
+    border-radius: .5rem;
+    background: #332c49;
+  }
+  button.setting-row:hover strong { color: var(--gold); }
+  button.change:hover, button:hover .change { border-color: var(--gold); }
+}

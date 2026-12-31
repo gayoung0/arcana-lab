@@ -1,4 +1,4 @@
-// 뽑기 화면의 역위치 그림만 회전한다. 앞뒷면 전환은 부모의 rotateY가 담당한다.
+// 뽑기와 기록 화면의 역위치 그림만 회전한다. 앞뒷면 전환은 부모의 rotateY가 담당한다.
 img[data-orientation='reversed'] {
   transform: rotate(180deg);
 }
@@ -78,6 +78,15 @@ a { color: var(--gold); text-underline-offset: 0.3em; }
 
   &.main-nav {
     padding-inline: clamp(.8rem, 5vw, 5rem);
+    @media (max-width: 28rem) {
+      gap: .55rem;
+      padding-inline: .5rem;
+      .brand::before { display: none; }
+    }
+    @media (max-width: 22rem) {
+      font-size: .78rem;
+      .brand { font-size: 1rem; }
+    }
     background: #161421;
 
     a { min-height: calc(var(--header-height) - 1px); }
