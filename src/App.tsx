@@ -1,5 +1,5 @@
 import { Activity, useLayoutEffect, useState } from 'react'
-import { BrowserRouter, Link, Navigate, NavLink, Route, Routes, useLocation, useMatch } from 'react-router'
+import { HashRouter, Link, Navigate, NavLink, Route, Routes, useLocation, useMatch } from 'react-router'
 import type { Method } from './data/methods'
 import { SettingsContext, useSettingsState } from './utils/settings'
 import SettingsPage from './pages/SettingsPage'
@@ -17,7 +17,8 @@ export default function App() {
   return (
     <SettingsContext value={preferences}>
       <div data-motion={preferences.settings.animations ? 'on' : 'off'}>
-        <BrowserRouter><Pages defaultMethod={preferences.settings.method} /></BrowserRouter>
+        {/* # 뒤의 경로는 서버로 보내지 않아 Pages에서 상세 화면을 새로고침해도 앱이 열린다. */}
+        <HashRouter><Pages defaultMethod={preferences.settings.method} /></HashRouter>
       </div>
     </SettingsContext>
   )

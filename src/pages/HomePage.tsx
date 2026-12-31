@@ -5,7 +5,7 @@ export default function HomePage() {
   return (
     <main className="home">
       {/* 장식은 읽기 순서에서 제외하고, 헤더와 같은 경로로 이동해 기존 추첨 상태를 유지한다. */}
-      <img src="/images/arcana.svg" alt="" />
+      <img src={import.meta.env.BASE_URL + 'images/arcana.svg'} alt="" />
       <h1 lang="en">Arcana Lab</h1>
       <div className="home-actions">
         <Link to="/reading">
