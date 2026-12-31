@@ -1,8 +1,16 @@
 # Arcana Lab
 
+[Arcana Lab v1.0.0 열기](https://gayoung0.github.io/arcana-lab/)
+
 타로 카드를 뽑고 자신의 해석을 먼저 떠올린 뒤 카드의 의미를 살펴보는 오락·학습용 웹앱입니다. 확정적인 운세나 미래 예측을 제공하지 않습니다.
 
 React와 TypeScript(TSX), SCSS, Vite를 사용합니다.
+
+## 주요 기능
+
+- 메이저 아르카나 22장과 스프레드 10종으로 추첨하고 카드를 개별 또는 전체 공개합니다.
+- 카드 사전에서 정·역위치 의미를 비교하고, 스프레드 사전과 해석 팁으로 리딩을 연습합니다.
+- 추첨 결과와 개인 메모, 기본 추첨 설정을 현재 브라우저에 저장합니다. 로컬 개발 주소와 공개 사이트는 저장 공간이 분리됩니다.
 
 ## 스프레드 선택과 추첨
 
@@ -39,7 +47,7 @@ React와 TypeScript(TSX), SCSS, Vite를 사용합니다.
 - 뽑기 화면의 **카드 사전에서 자세히 보기**는 뽑힌 방향으로 열립니다. 사전에서 방향을 바꿔도 추첨 결과는 유지됩니다. 같은 탭에서 앱 내 링크나 뒤로 가기로 돌아오면 카드 공개 상태가 유지됩니다. 새로고침하면 추첨 결과는 초기화됩니다.
 - [원본 자료](docs/tarot-guide.md)를 기준으로 [의미 데이터](src/data/meanings.ts)를 관리합니다.
 
-React Router의 브라우저 경로를 사용합니다. 배포 시 상세 주소로 직접 접속하거나 새로고침할 수 있도록 정적 파일 외의 앱 경로에 `index.html`을 반환하도록 설정하세요.
+문서의 앱 경로는 주소에서 `#` 뒤에 붙습니다. React Router의 HashRouter를 사용하므로 [바보 카드 상세 화면](https://gayoung0.github.io/arcana-lab/#/guide/cards/0)처럼 상세 주소를 직접 열거나 새로고침할 수 있습니다.
 
 ## 스프레드 사전과 해석 팁
 
@@ -85,6 +93,12 @@ npm run dev
 | `npm run lint` | ESLint로 코드와 React Hook 규칙 검사 |
 | `npm run build` | 타입 검사 후 dist 폴더에 배포용 파일 생성 |
 | `npm run preview` | 빌드 결과를 로컬에서 미리 보기 |
+
+## GitHub Pages 배포
+
+개발 서버는 `/`에서 시작합니다. `npm run build` 후 `npm run preview`를 실행하면 공개 사이트와 같은 `/arcana-lab/` 경로에서 확인할 수 있습니다.
+
+`main`에 푸시하거나 [배포 워크플로](https://github.com/gayoung0/arcana-lab/actions/workflows/pages.yml)를 수동 실행하면 Node.js 24에서 `npm ci`, ESLint, 타입 검사와 빌드를 거쳐 `dist`만 GitHub Pages에 게시합니다.
 
 ## 코드와 문서
 
