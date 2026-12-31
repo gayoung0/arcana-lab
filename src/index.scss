@@ -4,6 +4,9 @@ img[data-orientation='reversed'] {
 }
 
 :root {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-title: 'Noto Serif KR', 'Batang', serif;
+  --font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
   --ivory: #fff3da;
   --gold: #e4cb9e;
   --gold-border: 1px solid #ceb589;
@@ -11,12 +14,19 @@ img[data-orientation='reversed'] {
 }
 
 body {
+  font-family: var(--font-body);
   margin: 0;
   background: #181624;
   color: var(--ivory);
 }
 
+h1, h2 {
+  font-family: var(--font-title);
+  font-weight: 700;
+}
+
 button {
+  font-family: var(--font-body);
   cursor: pointer;
 
   &:focus-visible {
@@ -34,7 +44,7 @@ button {
     border-radius: 0.5rem;
     background: transparent;
     color: var(--ivory);
-    font: 600 0.95rem system-ui, sans-serif;
+    font: 600 0.95rem var(--font-body);
 
     // 화면 읽기 프로그램에 전달하는 선택 상태를 강조 스타일에도 그대로 사용한다.
     &[aria-pressed='true'] {
@@ -42,23 +52,6 @@ button {
       color: #302842;
     }
   }
-}
-
-.card-description {
-  box-sizing: border-box;
-  width: min(94vw, 40rem);
-  padding: 1.25rem;
-  border: 1px solid #75648d;
-  border-radius: 0.6rem;
-  background: #252137;
-  font: 1rem/1.65 system-ui, sans-serif;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-
-  h2, p, ul { margin: 0; }
-  h2 { font-size: 1.2rem; }
-  h3 { margin: 1rem 0 0.2rem; font-size: 1rem; color: var(--gold); }
-  ul { padding-left: 1.25rem; }
 }
 
 a { color: var(--gold); text-underline-offset: 0.3em; }
@@ -70,7 +63,7 @@ a { color: var(--gold); text-underline-offset: 0.3em; }
   flex-wrap: wrap;
   gap: clamp(.75rem, 3vw, 2rem);
   border-bottom: 1px solid #48405c;
-  font: 500 clamp(.85rem, 2vw, .95rem) system-ui, sans-serif;
+  font: 500 clamp(.85rem, 2vw, .95rem) var(--font-body);
 
   a {
     display: flex;
@@ -92,7 +85,7 @@ a { color: var(--gold); text-underline-offset: 0.3em; }
 
   .brand {
     margin-right: auto;
-    font: clamp(1.1rem, 3vw, 1.4rem) Georgia, serif;
+    font: 600 clamp(1.1rem, 3vw, 1.4rem) var(--font-display);
     color: var(--ivory);
 
     &::before {

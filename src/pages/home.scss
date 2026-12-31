@@ -11,7 +11,7 @@
 
   h1 {
     margin: .08em 0 .65em;
-    font: clamp(2.8rem, 9vw, 5.25rem)/1.1 Georgia, serif;
+    font: 600 clamp(2.8rem, 9vw, 5.25rem)/1.25 var(--font-display);
     letter-spacing: .035em;
   }
 }
@@ -32,7 +32,7 @@
     border-radius: .5rem;
     color: var(--ivory);
     background: #302841;
-    font: 600 clamp(.95rem, 3vw, 1.05rem) system-ui, sans-serif;
+    font: 600 clamp(.95rem, 3vw, 1.05rem) var(--font-body);
     text-decoration: none;
 
     &:hover, &:focus-visible { background: var(--gold); color: #261e36; }

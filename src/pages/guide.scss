@@ -1,45 +1,154 @@
-.card-description a { display: inline-block; margin-top: 1rem; }
-
 .guide {
   width: min(92vw, 64rem);
   margin: 2rem auto;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-body);
+}
+
+.guide.card-catalog {
+  width: min(92vw, 80rem);
+  h1 { font-size: 1.6rem; margin-bottom: 1.6rem; }
 }
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-  gap: 1.5rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: 2rem clamp(1rem, 2.2vw, 2rem);
   padding: 0;
   list-style: none;
 
-  a { display: grid; gap: 0.35rem; text-align: center; text-decoration: none; }
-  a:hover strong { text-decoration: underline; }
-  strong { color: #fff3da; }
-  img { width: 100%; aspect-ratio: 4 / 7; object-fit: contain; }
+  a {
+    display: grid;
+    justify-items: center;
+    gap: .3rem;
+    text-align: center;
+    text-decoration: none;
+    color: #cfc4db;
+    &:focus-visible { outline: 2px solid var(--gold); outline-offset: .35rem; }
+    &:is(:hover, :focus-visible) {
+      img { filter: drop-shadow(0 0 .55rem #eac47e66); }
+      strong { color: var(--gold); }
+    }
+  }
+  strong { color: var(--ivory); font-size: 1.08rem; }
+  small { color: var(--gold); font-weight: 500; margin-right: .2em; }
+  span { font: 600 1rem var(--font-display); }
+  img { width: 100%; aspect-ratio: 4 / 7; object-fit: contain; margin-bottom: .4rem; }
+  @media (max-width: 25rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.guide.card-reader {
+  width: min(94vw, 78rem);
+  margin: 0 auto 1rem;
+  button { min-height: 2.75rem; }
+  button:disabled { color: #92899f; cursor: default; }
+}
+
+.card-nav, .book-controls {
+  display: flex;
+  align-items: center;
+  button {
+    background: none;
+    border: 0;
+    color: var(--gold);
+    padding: 0;
+    font: inherit;
+    &:enabled:hover { color: var(--ivory); background: #ffffff0a; }
+  }
+}
+
+.card-nav {
+  justify-content: space-between;
+  padding: .35rem 0;
+  font-size: clamp(.875rem, 2vw, 1rem);
+  a {
+    display: grid;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+  }
 }
 
 .card-detail {
   display: grid;
-  grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr);
-  align-items: start;
-  gap: 2rem;
-  margin-top: 1.5rem;
-
-  .card-description { width: 100%; }
-  dl, dd { margin: 0; }
-  dt { color: #e4cb9e; margin-top: 0.6rem; }
-  @media (max-width: 44rem) { grid-template-columns: 1fr; }
+  grid-template-columns: 41% minmax(0, 1fr);
+  background: #231f34;
+  border-block: 1px solid #5d5063;
+  border-radius: .6rem;
+  // 회전 중 그림의 모서리가 좁은 화면 밖으로 나가 스크롤 폭을 늘리지 않게 한다.
+  overflow: clip;
 }
 
 .guide-preview {
   display: grid;
   justify-items: center;
+  align-content: start;
   gap: 1rem;
-  .spread-options { align-items: center; gap: 1rem; }
+  padding: clamp(1rem, 3vh, 2.25rem) 1rem;
+  background: linear-gradient(90deg, #272239, #302943 90%, #211d31);
+  border-right: 1px solid #68596a;
+
+  .spread-options { align-items: center; gap: 1.25rem; color: var(--gold); }
   img {
-    width: min(100%, 16rem);
-    // 방향을 직접 바꿀 때만 회전 효과가 보이고, 동작 줄이기 설정에서는 즉시 전환된다.
-    @media (prefers-reduced-motion: no-preference) { transition: transform 0.4s ease-in-out; }
+    width: min(96%, clamp(15rem, 36dvh, 24rem));
+    aspect-ratio: 4 / 7;
+    object-fit: contain;
+    @media (prefers-reduced-motion: no-preference) { transition: transform .4s ease-in-out; }
   }
+}
+
+.card-description {
+  padding: clamp(1rem, 2.6vh, 2rem) clamp(1.25rem, 3vw, 3rem);
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  h1, h2, h3, dl, dd, p, ul { margin: 0; }
+  h1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .15em .45em;
+    font-size: clamp(1.6rem, 2.4vw, 2rem);
+    small { font-size: 1rem; color: var(--gold); }
+    span { font: 600 1.2rem var(--font-display); color: #d6c9de; }
+  }
+  h2 { font-size: 1.125rem; margin-right: auto; }
+  h3, dt {
+    font-size: 1rem;
+    color: var(--gold);
+    font-weight: 650;
+    margin-top: clamp(.65rem, 1.7vh, 1.2rem);
+  }
+  ul { padding-left: 1.25rem; }
+  li::marker { color: var(--gold); }
+}
+
+.book-controls {
+  border-bottom: 1px solid #5d5063;
+  margin-top: .35rem;
+  span { font-variant-numeric: tabular-nums; font-size: .9rem; }
+  button { width: 2.75rem; font: 1.75rem Georgia, serif; }
+}
+
+@media (max-width: 52rem) {
+  .card-detail { grid-template-columns: minmax(0, 1fr); }
+  .guide-preview {
+    background: #2b253d;
+    border-right: 0;
+    border-bottom: 1px solid #68596a;
+    img { width: min(80%, clamp(12rem, 25dvh, 18rem)); }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .book-page { animation: turn-page .22s ease-out; }
+  .book-page.meaning { --slide: -.65rem; }
+  .direction-text { animation: direction-fade .2s ease-out; }
+}
+
+@keyframes turn-page {
+  from { opacity: 0; transform: translateX(var(--slide, .65rem)); }
+}
+@keyframes direction-fade {
+  from { opacity: 0; }
 }

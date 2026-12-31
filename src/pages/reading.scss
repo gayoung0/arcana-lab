@@ -3,7 +3,7 @@
   grid-template-rows: minmax(32rem, 1fr) auto;
   grid-template-columns: minmax(0, 1fr);
   min-height: calc(100dvh - var(--header-height));
-  font: 1rem system-ui, sans-serif;
+  font: 1rem var(--font-body);
   background: radial-gradient(ellipse, #302842, #181624 85%);
 }
 
@@ -242,7 +242,7 @@
   line-height: 1.55;
   img { width: 100%; max-height: 72dvh; object-fit: contain; }
   h2 { font-size: 1.4rem; margin-bottom: .5rem; }
-  h2 span { display: block; font: 1.25rem Georgia, serif; }
+  h2 span { display: block; font: 600 1.25rem var(--font-display); }
   h3 { font-size: 1rem; margin-bottom: 0; }
   p { margin: .5rem 0 1rem; }
   @media (max-width: 40rem) {
