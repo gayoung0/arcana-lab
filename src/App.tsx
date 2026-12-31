@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Navigate, NavLink, Route, Routes, useLocation, use
 import ReadingPage from './pages/ReadingPage'
 import CardListPage from './pages/CardListPage'
 import CardDetailPage from './pages/CardDetailPage'
+import { SpreadListPage, SpreadDetailPage, TipsPage, TipDetailPage } from './pages/LearningPages'
 import './pages/guide.scss'
 
 export default function App() {
@@ -36,8 +37,8 @@ function Pages() {
         {guide && (
           <nav aria-label="타로 사전">
             <NavLink to="/guide/cards">카드 사전</NavLink>
-            <button disabled>스프레드 사전</button>
-            <button disabled>해석 팁</button>
+            <NavLink to="/guide/spreads">스프레드 사전</NavLink>
+            <NavLink to="/guide/tips">해석 팁</NavLink>
           </nav>
         )}
       </header>
@@ -53,6 +54,10 @@ function Pages() {
           <Route path="/guide" element={<Navigate to="/guide/cards" replace />} />
           <Route path="/guide/cards" element={<CardListPage />} />
           <Route path="/guide/cards/:id" element={<CardDetailPage />} />
+          <Route path="/guide/spreads" element={<SpreadListPage />} />
+          <Route path="/guide/spreads/:id" element={<SpreadDetailPage />} />
+          <Route path="/guide/tips" element={<TipsPage />} />
+          <Route path="/guide/tips/:id" element={<TipDetailPage />} />
           <Route path="*" element={<Navigate to="/guide/cards" replace />} />
         </Routes>
       )}

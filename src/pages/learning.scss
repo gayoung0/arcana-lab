@@ -1,0 +1,57 @@
+.learning {
+  max-width: 52rem;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+
+  h1, h2, h3 { line-height: 1.4; }
+  h2, h3 { margin-top: 2rem; color: #e4cb9e; }
+  nav a { display: block; padding: 0.2rem 0; }
+  .topic-links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+  .topic-links a:last-child { margin-left: auto; }
+  .caution {
+    border-left: 4px solid #e4cb9e;
+    padding: 1rem;
+    background: #302735;
+    h2:first-child { margin-top: 0; }
+  }
+  .guide-table { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 0.5rem; border: 1px solid #514966; }
+  th { background: #302b43; }
+}
+
+.diagram {
+  margin: 1rem auto;
+  text-align: center;
+  svg { display: block; max-width: 100%; margin: auto; }
+  rect { fill: #393153; stroke: #e4cb9e; }
+  .extra { fill: #181624; stroke-dasharray: 3 2; }
+  text { fill: #fff3da; font: bold 14px system-ui; }
+  figcaption { font-size: 0.875rem; }
+}
+
+.spread-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: flex;
+    text-align: center;
+    flex-direction: column;
+    gap: 0.35rem;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 1rem;
+    text-decoration: none;
+    border: 1px solid #514966;
+    border-radius: 0.6rem;
+    &:hover, &:focus-visible { border-color: #e4cb9e; }
+  }
+  strong { font-size: 1.2rem; color: #fff3da; }
+  .diagram { width: 100%; height: 15rem; display: grid; align-content: center; margin: 0; }
+  svg { max-height: 13rem; }
+}
